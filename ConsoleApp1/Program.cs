@@ -2,9 +2,20 @@
 {
     internal class Program
     {
+
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
+            var calculator = new Calculator();
+
+            while (true)
+            {
+                if (calculator.RequestCalculation())
+                {
+                    break;
+                }
+            }
+
+            Console.WriteLine($"\nSlutt Sum: {calculator.Sum}");
         }
     }
 }
