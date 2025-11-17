@@ -12,42 +12,42 @@ namespace ConsoleApp1
             Subtract,
             Multiply,
             Divide,
-            End
+            End,
+            Invalid
         }
 
-        private double sum = 0.00;
+        private double _sum = 0.00;
 
         public double Sum { 
-            get { return sum; }
+            get { return _sum; }
         }
 
-        private OperatorType RequestType() {
+        private static OperatorType RequestType() {
             while (true) {
                 Console.Write("Velg en operator (add, subtract, multiply, divide, eller end): ");
-                var input = Console.ReadLine();
-                
-                switch (input)
+                Console.Out.Flush();
+                OperatorType input = Console.ReadLine() switch {
+                    "add" => OperatorType.Add,
+                    "subtract" => OperatorType.Subtract,
+                    "multiply" => OperatorType.Multiply,
+                    "divide" => OperatorType.Divide,
+                    "end" => OperatorType.End,
+                    _   => OperatorType.Invalid
+                };
+
+                if (input != OperatorType.Invalid)
                 {
-                    case "add":
-                        return OperatorType.Add;
-                    case "subtract":
-                        return OperatorType.Subtract;
-                    case "multiply":
-                        return OperatorType.Multiply;
-                    case "divide":
-                        return OperatorType.Divide;
-                    case "end":
-                        return OperatorType.End;
-                    default:
-                        Console.WriteLine("Ugyldig operator. Prøv igjen.");
-                        break;
+                    return input;
                 }
+                
+                Console.WriteLine("Ugyldig operator. Prøv igjen.");
             }
         }
 
-        private double RequestValue(OperatorType type) {
+        private static double RequestValue(OperatorType type) {
             while (true) {
                 Console.Write("Skriv verdi: ");
+                Console.Out.Flush();
                 var input = Console.ReadLine();
 
                 if (double.TryParse(input, out double value)) {
@@ -60,7 +60,7 @@ namespace ConsoleApp1
 
         public bool RequestCalculation()
         {
-            Console.WriteLine($"Current Sum: {sum}.");
+            Console.WriteLine($"Current Sum: {_sum}.");
             var type = RequestType();
 
             if (type == OperatorType.End)
@@ -70,29 +70,29 @@ namespace ConsoleApp1
 
             var value = RequestValue(type);
 
-            Add(value, type);
+            ApplyOperation(value, type);
 
             return false;
         }
 
-        public void Add(double value, OperatorType operation)
+        public void ApplyOperation(double value, OperatorType operation)
         {
             switch(operation)
             {
                 case OperatorType.Add:
-                    sum += value;
+                    _sum += value;
                     break;
 
                 case OperatorType.Subtract:
-                    sum -= value;
+                    _sum -= value;
                     break;
 
                 case OperatorType.Multiply:
-                    sum *= value;
+                    _sum *= value;
                     break;
 
                 case OperatorType.Divide:
-                    sum /= value;
+                    _sum /= value;
                     break;
             }
         }
